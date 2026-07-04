@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const faqs = [
+	{
+		q: 'Is JSONCraft really free?',
+		a: 'Yes. Every format, minify, and validation runs on your own device, so there is no server cost per use and no reason to charge or limit usage.',
+	},
+	{
+		q: 'Is my JSON uploaded anywhere?',
+		a: 'No. Everything is processed locally in your browser using JavaScript. Your data never leaves your device.',
+	},
+	{
+		q: 'How does JSONCraft find syntax errors?',
+		a: "It uses the browser's own JSON parser and translates the raw error into a friendly line and column number, so you know exactly where the JSON broke.",
+	},
+	{
+		q: "What's the difference between Format and Minify?",
+		a: 'Format (Beautify) pretty-prints your JSON with 2-space indentation for readability. Minify strips all unnecessary whitespace to produce the smallest possible output.',
+	},
+	{
+		q: 'What is the tree view for?',
+		a: 'The tree view renders your parsed JSON as a collapsible outline, so you can expand or collapse individual objects and arrays to explore large or deeply nested structures without scrolling through raw text.',
+	},
+	{
+		q: 'Is there a size limit?',
+		a: "There's no artificial limit, but very large JSON payloads are bound by your browser's own memory and rendering performance rather than any restriction JSONCraft imposes.",
+	},
+];
+---
+
+<Layout
+	title="FAQ — JSONCraft"
+	description="Frequently asked questions about JSONCraft's free, private, browser-based JSON formatter, minifier, and validator."
+	canonicalPath="/faq"
+>
+	<h1 class="text-3xl font-semibold text-[#2B2013]">Frequently Asked Questions</h1>
+	<div class="mt-8 space-y-8">
+		{
+			faqs.map((item) => (
+				<div>
+					<h2 class="text-lg font-semibold text-[#2B2013]">{item.q}</h2>
+					<p class="mt-2 text-[#5C4F3D]">{item.a}</p>
+				</div>
+			))
+		}
+	</div>
+</Layout>
